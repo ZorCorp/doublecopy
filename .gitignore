@@ -1,0 +1,15 @@
+# Build artifacts
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+watcher.log
+
+# Secrets
+tools/youtube-oauth-plugin/scripts/config.json
+.claude/
+tools/config.json

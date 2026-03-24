@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DoubleCopy Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#828df8",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101222",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white transition-colors duration-300">
+<div class="relative flex h-screen w-full flex-col overflow-hidden items-center justify-between px-6 py-12">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[100px] rounded-full pointer-events-none"></div>
+<div class="flex flex-col items-center justify-center grow w-full max-w-sm">
+<div class="w-32 h-32 mb-10 relative flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full"></div>
+<div class="relative w-full h-full bg-slate-900 rounded-[32px] flex items-center justify-center shadow-2xl overflow-hidden border border-white/10">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover scale-90" data-alt="DoubleCopy logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDihFkhXL6c3_4Ide4wk11YSqELW9u6RggdXo7lMdvAz6fPVc_IvHqtgCAClCg1Ropwgou3NsDGFvPTnXCaPxoxHKBaBTrXOG2Uf3R6akjD3WexvUiGuHkolvwy2yHBy_Qyu7QCA8v0m8PqOB4pd6v230gpSguwSnr0c7ZkgbGWYq3NNtP1tRpsuv5xkYWjBV5CfLA028yuiYaVuyXNRBbAM2ir88VaclcQPVoudoof8bQ8j8ZAROl3N97Sd0I0e_mvlkGciTIbyTEi");'>
+</div>
+</div>
+</div>
+<div class="w-full">
+<h1 class="text-white tracking-tight text-[36px] font-bold leading-tight text-center pb-2">
+                    DoubleCopy
+                </h1>
+<p class="text-slate-400 text-lg font-normal leading-relaxed text-center px-4">
+                    Capture anywhere, knowledge everywhere
+                </p>
+</div>
+</div>
+<div class="w-full max-w-sm space-y-8">
+<div class="flex flex-col">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-6 bg-primary text-background-dark hover:bg-primary/90 transition-all active:scale-[0.98] shadow-lg shadow-primary/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[24px]">
+                            terminal
+                        </span>
+<span class="truncate text-base font-bold leading-normal tracking-wide">Login with GitHub</span>
+</div>
+</button>
+</div>
+<div class="pt-2">
+<p class="text-slate-500 text-xs font-normal leading-relaxed text-center px-8">
+                    By signing in, you agree to our 
+                    <a class="underline text-slate-400" href="#">Terms of Service</a> 
+                    and 
+                    <a class="underline text-slate-400" href="#">Privacy Policy</a>
+</p>
+</div>
+</div>
+<div class="h-4 w-full"></div>
+</div>
+
+</body></html>

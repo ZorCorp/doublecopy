@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DoubleCopy - Audio Recording</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#828df8",
+                        "background-dark": "#0d0e1a",
+                        "card-dark": "#1b1c27",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .waveform-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            height: 120px;
+        }
+        .waveform-bar {
+            width: 3px;
+            background-color: #828df8;
+            border-radius: 99px;
+            transition: height 0.3s ease;
+        }
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background-color: rgba(130, 141, 248, 0.4);
+        }
+        .fill-1 {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-display overflow-hidden">
+<header class="w-full px-6 pt-12 pb-6">
+<div class="max-w-md mx-auto flex items-center justify-between">
+<button class="size-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="text-center">
+<h1 class="text-sm font-semibold text-slate-400 uppercase tracking-widest">New Audio Capture</h1>
+<p class="text-3xl font-bold mt-1 tabular-nums">01:24</p>
+</div>
+<button class="size-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center px-6">
+<div class="w-full max-w-md flex flex-col items-center gap-12">
+<div class="waveform-container w-full">
+<div class="waveform-bar h-8 opacity-20"></div>
+<div class="waveform-bar h-12 opacity-30"></div>
+<div class="waveform-bar h-16 opacity-40"></div>
+<div class="waveform-bar h-24 opacity-60"></div>
+<div class="waveform-bar h-14 opacity-70"></div>
+<div class="waveform-bar h-20 opacity-80"></div>
+<div class="waveform-bar h-32 opacity-100"></div>
+<div class="waveform-bar h-24 opacity-90"></div>
+<div class="waveform-bar h-40 opacity-100"></div>
+<div class="waveform-bar h-28 opacity-90"></div>
+<div class="waveform-bar h-16 opacity-80"></div>
+<div class="waveform-bar h-36 opacity-100"></div>
+<div class="waveform-bar h-24 opacity-80"></div>
+<div class="waveform-bar h-12 opacity-60"></div>
+<div class="waveform-bar h-20 opacity-40"></div>
+<div class="waveform-bar h-14 opacity-30"></div>
+<div class="waveform-bar h-8 opacity-20"></div>
+</div>
+<div class="bg-primary/10 border border-primary/20 px-4 py-2 rounded-full">
+<p class="text-xs font-medium text-primary flex items-center gap-2">
+<span class="size-1.5 bg-primary rounded-full animate-pulse"></span>
+                    Capturing high-fidelity audio...
+                </p>
+</div>
+</div>
+</main>
+<footer class="w-full px-6 pb-20 ios-safe-bottom">
+<div class="max-w-md mx-auto">
+<div class="flex items-center justify-between gap-4">
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl fill-1">pause</span>
+</div>
+<span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Pause</span>
+</button>
+<div class="relative size-24 flex items-center justify-center">
+<div class="pulse-ring animate-ping"></div>
+<div class="pulse-ring animate-pulse scale-110"></div>
+<button class="relative z-10 size-20 rounded-full bg-primary flex items-center justify-center shadow-[0_0_30px_rgba(130,141,248,0.5)] active:scale-90 transition-transform">
+<div class="size-8 bg-white rounded-sm"></div>
+</button>
+</div>
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl">check</span>
+</div>
+<span class="text-[10px] font-semibold uppercase tracking-wider text-primary">Done</span>
+</button>
+</div>
+<div class="mt-12 flex justify-center gap-2">
+<span class="bg-card-dark text-slate-400 text-[11px] px-3 py-1 rounded-full border border-white/5">Auto-tagging active</span>
+<span class="bg-card-dark text-slate-400 text-[11px] px-3 py-1 rounded-full border border-white/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                    Home Office
+                </span>
+</div>
+</div>
+</footer>
+
+</body></html>

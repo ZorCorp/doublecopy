@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube API Credentials Setup</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #c4302b;
+            border-bottom: 3px solid #c4302b;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #065fd4;
+            margin-top: 30px;
+        }
+        .beta-badge {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .version-info {
+            background: #e3f2fd;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #1565c0;
+            margin-bottom: 20px;
+        }
+        .step {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #c4302b;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .credential-box {
+            background: #1a1a2e;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 13px;
+            margin: 10px 0;
+            position: relative;
+            word-break: break-all;
+        }
+        .credential-label {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #065fd4;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .copy-btn:hover {
+            background: #0548a6;
+        }
+        .copy-btn.copied {
+            background: #28a745;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: #c4302b;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .btn-primary:hover {
+            background: #a02823;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info {
+            background: #e7f3ff;
+            border-left: 4px solid #065fd4;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .output-section {
+            background: #1a1a2e;
+            color: #eee;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .output-section h3 {
+            color: #0f0;
+            margin-top: 0;
+        }
+        #final-output {
+            display: none;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            margin: 5px 0;
+        }
+        input[type="text"]:focus {
+            border-color: #065fd4;
+            outline: none;
+        }
+        .generate-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .generate-btn:hover {
+            background: #1e7e34;
+        }
+        .collapsible {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .collapsible-header {
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .collapsible-header:hover {
+            background: #e9ecef;
+        }
+        .collapsible-content {
+            display: none;
+            padding: 15px;
+            border-top: 1px solid #dee2e6;
+        }
+        .collapsible.open .collapsible-content {
+            display: block;
+        }
+        .collapsible .arrow {
+            transition: transform 0.3s;
+        }
+        .collapsible.open .arrow {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <!--
+    ╔═══════════════════════════════════════════════════════════════╗
+    ║                    CONFIGURATION SECTION                       ║
+    ║         Update these values when changing GCP projects         ║
+    ╚═══════════════════════════════════════════════════════════════╝
+    -->
+    <script>
+        // ============================================================
+        // DEVELOPER CONFIG - Update these when changing GCP projects
+        // ============================================================
+        const CONFIG = {
+            CLIENT_ID: "YOUR_CLIENT_ID_HERE",
+            CLIENT_SECRET: "YOUR_CLIENT_SECRET_HERE",
+            APP_NAME: "YouTube Liked Videos Sync",
+            VERSION: "1.0.0-beta",
+            LAST_UPDATED: "2026-01-16"
+        };
+        // ============================================================
+    </script>
+
+    <h1>🎬 YouTube API Setup <span class="beta-badge">BETA</span></h1>
+
+    <div class="version-info">
+        📦 Version: <strong><span id="display-version"></span></strong> |
+        🔄 Last Updated: <strong><span id="display-updated"></span></strong>
+    </div>
+
+    <div class="info">
+        <strong>What this does:</strong> Helps you get a YouTube API refresh token to access your YouTube data (like Liked Videos). Takes about 2 minutes.
+    </div>
+
+    <h2>Prerequisites</h2>
+    <p>You need these OAuth credentials (provided by the app developer):</p>
+
+    <div class="credential-box">
+        <div class="credential-label">CLIENT ID</div>
+        <button class="copy-btn" onclick="copyToClipboard('client-id', this)">Copy</button>
+        <span id="client-id"></span>
+    </div>
+
+    <div class="credential-box">
+        <div class="credential-label">CLIENT SECRET</div>
+        <button class="copy-btn" onclick="copyToClipboard('client-secret', this)">Copy</button>
+        <span id="client-secret"></span>
+    </div>
+
+    <h2>Step-by-Step Instructions</h2>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <strong>Open Google OAuth Playground</strong>
+        <br><br>
+        <a href="https://developers.google.com/oauthplayground/" target="_blank" class="btn-primary">
+            🚀 Open OAuth Playground
+        </a>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <strong>Configure Custom Credentials</strong>
+        <br><br>
+        <ol>
+            <li>Click the <strong>⚙️ gear icon</strong> (top right corner)</li>
+            <li>Check ✅ <strong>"Use your own OAuth credentials"</strong></li>
+            <li>Paste the <strong>Client ID</strong> (use Copy button above)</li>
+            <li>Paste the <strong>Client Secret</strong> (use Copy button above)</li>
+            <li>Click <strong>Close</strong></li>
+        </ol>
+
+        <div class="collapsible">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <span>📸 Show me how (click to expand)</span>
+                <span class="arrow">▶</span>
+            </div>
+            <div class="collapsible-content">
+                <p><strong>Look for the gear icon in the top-right corner:</strong></p>
+                <ul>
+                    <li>It's next to the "Google OAuth 2.0 Playground" title</li>
+                    <li>A settings panel will slide out from the right</li>
+                    <li>Make sure "Use your own OAuth credentials" is checked</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <strong>Select YouTube API Scope</strong>
+        <br><br>
+        <ol>
+            <li>In the left panel, find <strong>"YouTube Data API v3"</strong></li>
+            <li>Click to expand it</li>
+            <li>Check ✅ <code>https://www.googleapis.com/auth/youtube.readonly</code></li>
+            <li>Click the blue <strong>"Authorize APIs"</strong> button</li>
+        </ol>
+
+        <div class="collapsible">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <span>🔍 Can't find YouTube API? (click for alternative)</span>
+                <span class="arrow">▶</span>
+            </div>
+            <div class="collapsible-content">
+                <p>If you can't find it in the list:</p>
+                <ol>
+                    <li>Scroll down to <strong>"Input your own scopes"</strong></li>
+                    <li>Paste this scope:</li>
+                </ol>
+                <div class="credential-box" style="font-size: 12px;">
+                    <button class="copy-btn" onclick="copyText('https://www.googleapis.com/auth/youtube.readonly', this)">Copy</button>
+                    https://www.googleapis.com/auth/youtube.readonly
+                </div>
+                <p>Then click <strong>"Authorize APIs"</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <strong>Authorize with Your Google Account</strong>
+        <br><br>
+        <ol>
+            <li>A Google sign-in page will appear</li>
+            <li>Select your Google account (the one with YouTube data you want to access)</li>
+            <li>You may see a warning "Google hasn't verified this app"</li>
+        </ol>
+
+        <div class="warning">
+            <strong>⚠️ "App not verified" warning is normal!</strong><br><br>
+            This appears because the app is in beta/testing mode. It's safe to proceed:
+            <ol>
+                <li>Click <strong>"Advanced"</strong> (small text at bottom)</li>
+                <li>Click <strong>"Go to [App Name] (unsafe)"</strong></li>
+                <li>Click <strong>"Continue"</strong> or <strong>"Allow"</strong></li>
+            </ol>
+            You're just granting read-only access to your own YouTube data.
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <strong>Exchange Code for Tokens</strong>
+        <br><br>
+        <ol>
+            <li>After authorization, you'll return to OAuth Playground</li>
+            <li>You should see "Step 2" highlighted</li>
+            <li>Click the blue <strong>"Exchange authorization code for tokens"</strong> button</li>
+            <li>In the response panel on the right, find <strong>"refresh_token"</strong></li>
+            <li>Copy the refresh token value (the long string starting with <code>1//</code>)</li>
+        </ol>
+
+        <div class="collapsible">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <span>❓ What does the response look like?</span>
+                <span class="arrow">▶</span>
+            </div>
+            <div class="collapsible-content">
+                <p>The response will look something like this:</p>
+                <pre style="background: #1a1a2e; color: #0f0; padding: 15px; border-radius: 8px; overflow-x: auto;">{
+  "access_token": "ya29.xxxxx...",
+  "refresh_token": "1//04xxxxx...",  ← Copy this value!
+  "scope": "https://www.googleapis.com/auth/youtube.readonly",
+  "token_type": "Bearer",
+  "expires_in": 3599
+}</pre>
+                <p>Copy <strong>only the value</strong> inside the quotes after "refresh_token".</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">6</span>
+        <strong>Save Your Refresh Token</strong>
+        <br><br>
+        <p>Paste your refresh token below to generate the final credentials:</p>
+        <input type="text" id="refresh-token-input" placeholder="Paste your refresh token here (starts with 1//...)">
+        <br>
+        <button class="generate-btn" onclick="generateOutput()">✨ Generate Final Credentials</button>
+    </div>
+
+    <div id="final-output">
+        <h2>✅ Your YouTube API Credentials</h2>
+
+        <div class="success">
+            <strong>Success!</strong> Here are your complete credentials. Save them securely and share with the app developer.
+        </div>
+
+        <div class="output-section">
+            <h3>Environment Variables (.env format)</h3>
+            <div class="credential-box" style="background: #0d1117;">
+                <button class="copy-btn" onclick="copyToClipboard('env-output', this)">Copy All</button>
+                <pre id="env-output" style="margin: 0; white-space: pre-wrap;"></pre>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <h3>JSON Format</h3>
+            <div class="credential-box" style="background: #0d1117;">
+                <button class="copy-btn" onclick="copyToClipboard('json-output', this)">Copy All</button>
+                <pre id="json-output" style="margin: 0; white-space: pre-wrap;"></pre>
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>🔐 Security Note:</strong> Keep these credentials private! Never share them publicly or commit them to public repositories.
+        </div>
+    </div>
+
+    <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+
+    <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+            <span><strong>🛠️ Troubleshooting</strong></span>
+            <span class="arrow">▶</span>
+        </div>
+        <div class="collapsible-content">
+            <h4>❌ "Error: redirect_uri_mismatch"</h4>
+            <p>Make sure you're using the OAuth Playground URL exactly. The credentials are configured for this specific redirect URI.</p>
+
+            <h4>❌ "Error: access_denied"</h4>
+            <p>Your email may not be added as a test user. Contact the app developer to add your email to the allowed test users list.</p>
+
+            <h4>❌ No refresh_token in response</h4>
+            <p>This can happen if you've authorized before. Try:</p>
+            <ol>
+                <li>Go to <a href="https://myaccount.google.com/permissions" target="_blank">Google Account Permissions</a></li>
+                <li>Find and remove the app</li>
+                <li>Try the OAuth flow again</li>
+            </ol>
+
+            <h4>❌ "This app is blocked"</h4>
+            <p>The app may have reached its user limit or been suspended. Contact the app developer.</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize page with config values
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('client-id').textContent = CONFIG.CLIENT_ID;
+            document.getElementById('client-secret').textContent = CONFIG.CLIENT_SECRET;
+            document.getElementById('display-version').textContent = CONFIG.VERSION;
+            document.getElementById('display-updated').textContent = CONFIG.LAST_UPDATED;
+        });
+
+        function copyToClipboard(elementId, button) {
+            const text = document.getElementById(elementId).innerText;
+            copyText(text, button);
+        }
+
+        function copyText(text, button) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerText;
+                button.innerText = 'Copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function toggleCollapsible(header) {
+            const collapsible = header.parentElement;
+            collapsible.classList.toggle('open');
+        }
+
+        function generateOutput() {
+            const refreshToken = document.getElementById('refresh-token-input').value.trim();
+
+            if (!refreshToken) {
+                alert('Please paste your refresh token first!');
+                return;
+            }
+
+            if (!refreshToken.startsWith('1//')) {
+                if (!confirm('This doesn\'t look like a typical refresh token (should start with "1//"). Continue anyway?')) {
+                    return;
+                }
+            }
+
+            const clientId = CONFIG.CLIENT_ID;
+            const clientSecret = CONFIG.CLIENT_SECRET;
+
+            // Generate .env format
+            const envOutput = `YOUTUBE_CLIENT_ID=${clientId}
+YOUTUBE_CLIENT_SECRET=${clientSecret}
+YOUTUBE_REFRESH_TOKEN=${refreshToken}`;
+
+            // Generate JSON format
+            const jsonOutput = JSON.stringify({
+                youtube: {
+                    client_id: clientId,
+                    client_secret: clientSecret,
+                    refresh_token: refreshToken
+                }
+            }, null, 2);
+
+            document.getElementById('env-output').innerText = envOutput;
+            document.getElementById('json-output').innerText = jsonOutput;
+            document.getElementById('final-output').style.display = 'block';
+            document.getElementById('final-output').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

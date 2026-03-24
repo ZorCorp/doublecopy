@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inbox</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#828df8",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101222",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }.masonry-grid {
+            column-count: 2;
+            column-gap: 1rem;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center justify-between px-4 h-14">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">sync</span>
+<span class="text-xs font-medium opacity-60">Synced via GitHub</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-2xl">filter_list</span>
+</button>
+<button class="flex items-center justify-center size-10 -mr-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto px-4 pb-32">
+<div class="pt-6 pb-4">
+<h1 class="text-3xl font-extrabold tracking-tight">Inbox</h1>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">12 unread items processing</p>
+</div>
+<div class="masonry-grid">
+<div class="masonry-item bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-xs">link</span>
+<span class="text-[10px] font-medium text-gray-500 truncate">knowledgefactory.com</span>
+</div>
+<h3 class="font-bold text-[15px] mb-2 leading-snug">The Future of Knowledge Capture</h3>
+<p class="text-xs text-gray-600 dark:text-gray-400 line-clamp-3 leading-relaxed">
+                In the evolving landscape of the DoubleCopy ecosystem, knowledge capture has become more than just saving links.
+            </p>
+<div class="mt-3 flex flex-wrap gap-1">
+<span class="text-[9px] px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">PKM</span>
+</div>
+</div>
+<div class="masonry-item bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm">
+<h3 class="font-bold text-[15px] mb-2 leading-snug">Meeting Notes: Project Alpha</h3>
+<p class="text-xs text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed">
+                Discussed the migration strategy for the GitHub sync module.
+            </p>
+<div class="mt-3 flex items-center justify-between">
+<span class="text-[10px] text-gray-400">2h ago</span>
+<span class="material-symbols-outlined text-sm text-gray-400">description</span>
+</div>
+</div>
+<div class="masonry-item bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm">
+<div class="aspect-video bg-gray-100 dark:bg-gray-800 rounded-lg mb-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-300 dark:text-gray-700 text-4xl">image</span>
+</div>
+<h3 class="font-bold text-[15px] mb-1 leading-snug">Diagram: Neural Architecture</h3>
+<div class="flex gap-1">
+<span class="text-[9px] px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500">Architecture</span>
+</div>
+</div>
+<div class="masonry-item bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm">
+<h3 class="font-bold text-[15px] mb-2 leading-snug">Design Principles for Mobile</h3>
+<p class="text-xs text-gray-600 dark:text-gray-400 line-clamp-4 leading-relaxed">
+                1. Consistency across views
+                2. Respect OS conventions
+                3. Fast feedback loops
+                4. Minimal friction for capture
+            </p>
+<div class="mt-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xs">bookmark</span>
+<span class="text-[10px] text-primary font-medium">Design</span>
+</div>
+</div>
+<div class="masonry-item bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-red-400 text-xs">priority_high</span>
+<span class="text-[10px] font-bold text-red-400 uppercase">Urgent</span>
+</div>
+<h3 class="font-bold text-[15px] mb-2 leading-snug">Update GitHub Token</h3>
+<p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                The sync token expires in 2 days. Refresh via developer settings.
+            </p>
+</div>
+<div class="masonry-item bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm">
+<h3 class="font-bold text-[15px] mb-2 leading-snug">AI Tools for 2024</h3>
+<p class="text-xs text-gray-600 dark:text-gray-400 line-clamp-3 leading-relaxed">
+                A curated list of generative models for note synthesis and semantic search integration.
+            </p>
+<div class="mt-3 flex items-center justify-between">
+<span class="text-[10px] text-gray-400">Yesterday</span>
+<div class="flex -space-x-1">
+<div class="size-4 rounded-full bg-primary ring-2 ring-white dark:ring-gray-900"></div>
+<div class="size-4 rounded-full bg-blue-400 ring-2 ring-white dark:ring-gray-900"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 px-6 pb-8 pt-3">
+<div class="max-w-md mx-auto flex items-center justify-between">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-medium">Search</span>
+</button>
+<button class="flex items-center justify-center size-12 bg-primary rounded-full -mt-8 shadow-lg shadow-primary/40 text-white">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px] font-medium">Reading</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</div>
+</nav>
+<div class="fixed bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-300 dark:bg-gray-700 rounded-full z-20"></div>
+
+</body></html>

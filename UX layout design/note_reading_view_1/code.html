@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Note Reading View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#828df8",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101222",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center justify-between px-4 h-14">
+<button class="flex items-center justify-center size-10 -ml-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</button>
+<h2 class="text-sm font-semibold tracking-tight uppercase opacity-60">Reading Mode</h2>
+<button class="flex items-center justify-center size-10 -mr-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-2xl">ios_share</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto px-5 pb-32">
+<!-- Metadata Section -->
+<div class="pt-6 pb-2">
+<div class="flex items-center gap-2 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-sm">link</span>
+<p class="text-primary text-sm font-medium underline decoration-primary/30 underline-offset-4 truncate">
+                    knowledgefactory.com/ai-tools-productivity
+                </p>
+</div>
+<!-- Chips / Tags -->
+<div class="flex gap-2 py-4 overflow-x-auto hide-scrollbar">
+<div class="flex h-7 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-primary/10 border border-primary/20 px-3">
+<span class="size-1.5 rounded-full bg-primary"></span>
+<p class="text-primary text-xs font-semibold">knowledge-management</p>
+</div>
+<div class="flex h-7 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-gray-200 dark:bg-gray-800 px-3">
+<p class="text-gray-600 dark:text-gray-400 text-xs font-medium">productivity</p>
+</div>
+<div class="flex h-7 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-gray-200 dark:bg-gray-800 px-3">
+<p class="text-gray-600 dark:text-gray-400 text-xs font-medium">ai-tools</p>
+</div>
+<div class="flex h-7 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-gray-200 dark:bg-gray-800 px-3">
+<p class="text-gray-600 dark:text-gray-400 text-xs font-medium">workflow</p>
+</div>
+</div>
+</div>
+<!-- Headline -->
+<h1 class="text-gray-900 dark:text-white text-3xl font-extrabold tracking-tight leading-tight pb-6 pt-2">
+            The Future of Knowledge Capture
+        </h1>
+<!-- Markdown Body Content -->
+<div class="space-y-6 text-gray-800 dark:text-gray-300 leading-relaxed text-[17px]">
+<p>
+                In the evolving landscape of the <span class="text-primary font-medium">DoubleCopy ecosystem</span>, knowledge capture has become more than just saving links. It's about processing information into actionable insights.
+            </p>
+<h2 class="text-gray-900 dark:text-white text-xl font-bold pt-2">Key Principles</h2>
+<p>
+                The foundation of modern digital gardening relies on three specific pillars that ensure information doesn't just sit in a "read later" pile:
+            </p>
+<ul class="space-y-4 pl-1">
+<li class="flex gap-3">
+<span class="text-primary mt-1 flex-shrink-0 material-symbols-outlined text-[18px]">check_circle</span>
+<span><strong class="text-gray-900 dark:text-white">Semantic Indexing:</strong> Automatically connecting new data to your existing mental models.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-primary mt-1 flex-shrink-0 material-symbols-outlined text-[18px]">check_circle</span>
+<span><strong class="text-gray-900 dark:text-white">Contextual Resurfacing:</strong> Showing you what you need to know exactly when you're working on a related topic.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-primary mt-1 flex-shrink-0 material-symbols-outlined text-[18px]">check_circle</span>
+<span><strong class="text-gray-900 dark:text-white">Active Synthesis:</strong> Turning passive reading into active summarization using AI-assisted drafting.</span>
+</li>
+</ul>
+<div class="bg-gray-100 dark:bg-gray-900/50 border-l-4 border-primary p-4 rounded-r-lg">
+<p class="italic text-gray-600 dark:text-gray-400">
+                    "The goal is not to remember everything, but to create a system that knows where everything is when you need it."
+                </p>
+</div>
+<p>
+                As we move into 2024, tools like KnowledgeFactory are bridging the gap between raw data and structured intelligence. By leveraging large language models, we can now extract entities, sentiments, and action items directly from any source URL or snippet.
+            </p>
+<h3 class="text-gray-900 dark:text-white text-lg font-bold pt-2">Implementation Steps</h3>
+<ol class="list-decimal list-outside pl-5 space-y-3">
+<li>Install the DoubleCopy browser extension.</li>
+<li>Connect your primary knowledge base (Notion, Obsidian, or Logseq).</li>
+<li>Start capturing snippets with the <kbd class="bg-gray-200 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs font-mono">Cmd+Shift+K</kbd> shortcut.</li>
+</ol>
+<p>
+                Check more resources at our <a class="text-primary underline underline-offset-4" href="#">documentation portal</a>.
+            </p>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 px-6 pb-8 pt-3">
+<div class="max-w-md mx-auto flex items-center justify-between">
+<button class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-medium">Search</span>
+</button>
+<button class="flex items-center justify-center size-12 bg-primary rounded-full -mt-8 shadow-lg shadow-primary/40 text-white">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px] font-medium">Reading</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</div>
+</nav>
+<!-- iOS Indicator (Visual only) -->
+<div class="fixed bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-300 dark:bg-gray-700 rounded-full z-20"></div>
+</body></html>

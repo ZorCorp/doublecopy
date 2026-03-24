@@ -1,0 +1,13 @@
+{
+  "name": "youtube-oauth",
+  "version": "1.1.0",
+  "description": "Automates YouTube API credential retrieval (Client ID, Client Secret, Refresh Token) for accessing YouTube Data API v3. Runs OAuth flow via Python script with automatic browser handling.",
+  "author": {
+    "name": "ZorroCheng-MC",
+    "url": "https://github.com/ZorroCheng-MC"
+  },
+  "repository": "https://github.com/ZorroCheng-MC/obsidian-vault-manager-plugin",
+  "license": "MIT",
+  "keywords": ["youtube", "oauth", "api", "credentials", "google"],
+  "category": "integration"
+}
