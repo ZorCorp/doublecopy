@@ -2540,7 +2540,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, QueueMonitorDelegate {
         startPRPolling()
 
         // Show notification
-        showNotification(title: "DoubleCopy Active", body: "Copy same content twice to capture via Claude", type: .info)
+        showNotification(title: "DoubleCopy Active", body: "Copy same content twice to capture to Obsidian", type: .info)
 
         log("DoubleCopy started")
     }
@@ -3420,7 +3420,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, QueueMonitorDelegate {
         // Set processing state and update UI
         isProcessing = true
         updateStatusMenu()
-        showNotification(title: "Capturing...", body: "Processing with Claude... (this may take a moment)", type: .processing, duration: 60.0)
+        showNotification(title: "Capturing...", body: "Processing with kf CLI... (this may take a moment)", type: .processing, duration: 60.0)
 
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             // Regenerate capture script with current vault path (moved to background)
@@ -3472,7 +3472,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, QueueMonitorDelegate {
                                 NSWorkspace.shared.open(url)
                             }
                         } else {
-                            self?.showNotification(title: "Captured!", body: "Content sent to Obsidian via Claude", type: .success)
+                            self?.showNotification(title: "Captured!", body: "Saved to Obsidian", type: .success)
                             self?.log("✅ Capture successful")
                         }
                     } else {
@@ -3506,18 +3506,18 @@ class AppDelegate: NSObject, NSApplicationDelegate, QueueMonitorDelegate {
            outputLower.contains("unauthorized") || outputLower.contains("login") ||
            outputLower.contains("api key") || outputLower.contains("invalid_api_key") {
             showErrorAlert(
-                title: "Claude Authentication Required",
-                message: "Claude Code is not logged in. Please run 'claude' in Terminal to authenticate.",
+                title: "Authentication Required",
+                message: "Not logged in. Please run 'claude' in Terminal to authenticate with your Anthropic account.",
                 actionTitle: "Open Terminal",
                 action: { self.openTerminal() }
             )
-        } else if outputLower.contains("command not found") || outputLower.contains("claude: not found") {
+        } else if outputLower.contains("command not found") || outputLower.contains("kf: not found") {
             showErrorAlert(
-                title: "Claude CLI Not Found",
-                message: "Claude Code CLI is not installed or not in PATH.",
+                title: "kf CLI Not Found",
+                message: "The kf CLI is not installed or not in PATH. Install with: npm install -g kf-cli",
                 actionTitle: "Install Guide",
                 action: {
-                    if let url = URL(string: "https://docs.anthropic.com/en/docs/claude-code") {
+                    if let url = URL(string: "https://github.com/ZorroCheng-MC/thebox/tree/main/packages/kf-cli") {
                         NSWorkspace.shared.open(url)
                     }
                 }
@@ -3692,12 +3692,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, QueueMonitorDelegate {
         AI-powered clipboard capture for Obsidian.
         A ZoCorp product.
 
-        Copy the same content twice quickly to capture it via Claude Code's /capture command.
+        Copy the same content twice quickly to capture it to Obsidian via kf CLI.
 
         Prerequisites:
-        • Claude Code CLI
+        • kf CLI (npm install -g kf-cli)
+        • Node.js
         • Obsidian
-        • Vault Manager Skill
 
         github.com/ZorroCheng-MC/doublecopy
         """
